@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Dying Together — make.fun entry.
 
+Revision note: the entry text is validated before writing so a gate
+violation fails loudly instead of producing an invalid output file.
+
 Writes one line (25 words or fewer) in the voice of a phone battery
 down to its last 3%, after validating the competition gate:
 UTF-8 text, 1 to 200 characters, not only white space, one line.
@@ -54,5 +57,6 @@ def main() -> int:
     return 0
 
 
+# Entry point: exit code mirrors main() so harness failures stay visible.
 if __name__ == "__main__":
     raise SystemExit(main())
